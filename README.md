@@ -25,7 +25,7 @@ Needs Python 3. No other packages.
 ```sh
 python3 pdf_versions.py file.pdf                 # count saved versions
 python3 pdf_versions.py --extract file.pdf       # also write file_version1.pdf, file_version2.pdf, ...
-python3 pdf_versions.py *.pdf                    # several files at once
+python3 pdf_versions.py a.pdf b.pdf              # several files at once
 ```
 
 On Windows, use `py` instead of `python3`.

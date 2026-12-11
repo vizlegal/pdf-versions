@@ -3,7 +3,7 @@
 #   Get-PdfVersions C:\path\to\file.pdf            # count
 #   Get-PdfVersions C:\path\to\file.pdf -Extract   # also write file_version1.pdf, file_version2.pdf, ...
 function Get-PdfVersions($File, [switch]$Extract) {
-  $File = (Resolve-Path $File).Path
+  $File = (Resolve-Path -LiteralPath $File).Path
   $b = [IO.File]::ReadAllBytes($File)
   $t = [Text.Encoding]::GetEncoding(28591).GetString($b)  # Latin-1: one char per byte, so indexes match
   $ends = @([regex]::Matches($t, '%%EOF[\r\n]*') | ForEach-Object { $_.Index + $_.Length })
