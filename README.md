@@ -84,13 +84,15 @@ For a deeper look, use a full PDF tool such as `qpdf` or the one below.
 
 ## Removing earlier versions
 
-In Adobe Acrobat Pro:
+In Adobe Acrobat Pro, open the PDF and choose the Redact tool:
 
-1. Apply the redactions (Redact > Apply).
-2. Redact > Sanitize Document. This also removes hidden data such as metadata, comments and attachments.
-3. File > Save As, to a **new** file name.
+1. If the file has redaction marks, click **Apply**. In the "Apply redactions" box, leave "Remove metadata and hidden document info" switched on and click **Confirm**.
+2. Click **Sanitize Document** in the redaction toolbar, then **Remove all**.
+3. Save under a **new** file name with **Save As**.
 
-Then run this tool on the new file. It should report 1 saved version.
+Then run this tool again on the new file. It should report 1 saved version.
+
+It is untested whether the "Remove metadata and hidden document info" switch alone removes earlier versions. Running Sanitize Document and then checking again with this tool makes sure they are gone.
 
 Any tool that rewrites the whole file also removes earlier versions, for example `qpdf in.pdf out.pdf`. This does not remove hidden data the way Sanitize does, and it does not apply redactions.
 
