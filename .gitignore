@@ -3,3 +3,4 @@
 *.PDF
 .DS_Store
 __pycache__/
+!examples/sample.pdf

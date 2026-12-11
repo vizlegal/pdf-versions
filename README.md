@@ -54,6 +54,25 @@ file.pdf: 3 saved version(s)
 
 Extracted files are written next to the original. The last one is the version a viewer normally shows. With only one version, nothing is written.
 
+## Try it
+
+[`examples/sample.pdf`](examples/sample.pdf) is a made-up one-page PDF that was saved three times. A viewer shows only "Version 3: the final text".
+
+```sh
+python3 pdf_versions.py --extract examples/sample.pdf
+```
+
+```
+examples/sample.pdf: 3 saved version(s)
+  wrote examples/sample_version1.pdf
+  wrote examples/sample_version2.pdf
+  wrote examples/sample_version3.pdf
+```
+
+Open `sample_version1.pdf` and you will see "Version 1: the original text, before redaction". That text is still inside `sample.pdf` even though version 2 replaced it with "[redacted]".
+
+The sample is built from scratch by [`examples/make_sample.py`](examples/make_sample.py), so you can check what it contains or rebuild it.
+
 ## Limits
 
 These scripts only cut the file at each `%%EOF`. They do not parse the PDF. A count above one is a strong sign of incremental saves, but:
