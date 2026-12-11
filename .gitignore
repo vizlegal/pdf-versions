@@ -1,0 +1,5 @@
+# Never commit documents
+*.pdf
+*.PDF
+.DS_Store
+__pycache__/
